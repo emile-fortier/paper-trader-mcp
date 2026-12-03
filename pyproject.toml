@@ -9,7 +9,7 @@ description = "Safety-first local US-equity paper-trading MCP server"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.14"
-dependencies = ["mcp==2.0.0"]
+dependencies = ["mcp==2.3.0"]
 
 [project.scripts]
 paper-trader-mcp = "paper_trader.server:main"
