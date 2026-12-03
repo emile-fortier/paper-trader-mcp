@@ -105,9 +105,9 @@ The only HTTP destinations implemented are redirect-disabled `GET` requests to:
 * `https://paper-api.alpaca.markets/v2/calendar`
 
 Authoritative references: [Alpaca historical stock
-quotes](https://docs.alpaca.markets/reference/stockquotes), [historical stock
-data](https://docs.alpaca.markets/docs/historical-stock-data-1), and [calendar
-API](https://docs.alpaca.markets/reference/getcalendar-1).
+quotes](https://docs.alpaca.markets/us/reference/stockquotes-1), [historical stock
+data](https://docs.alpaca.markets/us/docs/historical-stock-data-1), and [calendar
+API](https://docs.alpaca.markets/us/reference/calendar-1).
 
 ## Tests
 
