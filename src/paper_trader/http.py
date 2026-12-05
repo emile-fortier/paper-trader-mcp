@@ -50,7 +50,7 @@ class AlpacaHTTP:
             except HTTPError as exc:
                 body = exc.read(16_384)
                 try:
-                    detail = json.loads(body).get("message", body.decode("utf-8", "replace"))
+                    detail = str(json.loads(body).get("message", body.decode("utf-8", "replace")))
                 except (json.JSONDecodeError, UnicodeDecodeError, AttributeError):
                     detail = body.decode("utf-8", "replace")
                 if exc.code in {429, 502, 503, 504} and attempt < 2:
