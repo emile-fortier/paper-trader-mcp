@@ -8,17 +8,18 @@ fractional-share, or partial-fill support.
 
 ## Install and run
 
-Requirements: Python 3.14, [`uv`](https://docs.astral.sh/uv/), and Alpaca data
-credentials with historical SIP access.
+Requirements: [`uv`](https://docs.astral.sh/uv/),
+[`just`](https://github.com/casey/just), and Alpaca data credentials with
+historical SIP access. `uv` provides Python 3.14 if it is missing.
 
 ```sh
-./setup.sh
 export APCA_API_KEY_ID='...'
 export APCA_API_SECRET_KEY='...'
-./run.sh
+just run
 ```
 
-The scripts are executable and `run.sh` uses only this project's `.venv`.
+Run `just` to list every command. The first `just run` installs the locked
+packages into this project's `.venv`.
 Credentials are read from the environment (the server does not load `.env`).
 Recording, listing, and closing intents work without credentials; evaluation
 requires them because it reads Alpaca's quote and calendar APIs.
@@ -51,7 +52,8 @@ Cowork (`claude_desktop_config.json`) can use the same stdio configuration:
 {
   "mcpServers": {
     "paper-trader": {
-      "command": "/absolute/path/to/paper-trader-mcp/run.sh",
+      "command": "uv",
+      "args": ["run", "--locked", "--project", "/absolute/path/to/paper-trader-mcp", "paper-trader-mcp"],
       "env": {
         "APCA_API_KEY_ID": "YOUR_DATA_KEY",
         "APCA_API_SECRET_KEY": "YOUR_DATA_SECRET"
@@ -115,7 +117,8 @@ Core tests use only the standard library and fake providers, so MCP need not be
 installed:
 
 ```sh
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+just unit-test
+PYTHONPATH=src python3 -m unittest discover -s tests -v   # the same, without just or uv
 ```
 
 No test uses credentials or network access.

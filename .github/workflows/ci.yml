@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Same checks as `just check-code`.
   test:
     name: Test (Python 3.14)
     runs-on: ubuntu-latest
