@@ -1,5 +1,8 @@
 # Paper Trader MCP
 
+> **Paused since 2026-12-27.** The server works as described here, but no new work is planned for now and weekly dependency
+> updates are off.
+
 A local, durable, **simulation-only** MCP server for recording US-equity order
 intents and later estimating outcomes from historical Alpaca SIP NBBO quotes.
 It never places live orders or Alpaca paper-broker orders. There is no order
